@@ -27,7 +27,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _currentColor,
       appBar: AppBar(
         backgroundColor: _currentColor,
         title: const Text(

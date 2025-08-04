@@ -1,10 +1,13 @@
+import 'package:basicgoaltracker/bloc/authBloc/login_bloc.dart';
 import 'package:basicgoaltracker/bloc/goal_bloc.dart';
-import 'package:basicgoaltracker/home.dart';
+import 'package:basicgoaltracker/screens/home.dart';
+import 'package:basicgoaltracker/screens/loginScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() {
   runApp(
+  
     // ==> Bubit
     /*
      BlocProvider(
@@ -13,10 +16,15 @@ void main() {
      ),
 */
     // ==> Bloc
-    BlocProvider(
-      create: (context) => GoalBloc(),
+   
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => GoalBloc()),
+        BlocProvider(create: (context) => LoginBloc()),
+      ],
       child: const GoalTrackerApp(),
     ),
+
   );
 }
 
@@ -35,7 +43,7 @@ class GoalTrackerApp extends StatelessWidget {
           brightness: Brightness.light,
         ),
       ),
-      home: const HomeScreen(),
+      home: const LoginScreen()//HomeScreen(),
     );
   }
 }
